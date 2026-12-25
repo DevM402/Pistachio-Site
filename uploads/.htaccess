@@ -1,0 +1,9 @@
+# امنیت پوشه آپلود: اجرای PHP به‌کلی مسدود می‌شود
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule \.(php|phtml|php\d)$ - [F,L]
+</IfModule>
+<FilesMatch "\.(php|phtml|php\d)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
