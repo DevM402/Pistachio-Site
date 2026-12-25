@@ -1,0 +1,166 @@
+/*
+ * extra.css — استایل‌های مکمل فقط برای صفحات جدید (سبد، تسویه، داشبورد، مقاله، پیام‌های فرم)
+ * Supplementary styles ONLY for the new pages; original pages never load this file,
+ * so their appearance is untouched. Colors/typography reuse the main theme variables.
+ */
+
+/* پیام موفقیت/خطای فرم‌ها / form notices */
+.form-note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.9;
+  border: 1px solid var(--line);
+  background: var(--green-soft);
+  color: var(--dark-green);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.form-note.ok { background: var(--green-soft); color: var(--dark-green); border-color: #cfe6b6; }
+.form-note.err { background: #fdecea; color: #a4372a; border-color: #f3c6bf; }
+
+/* چیدمان سبد خرید / cart layout */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+  padding: 10px 0 40px;
+}
+.cart-layout .cart-main { min-width: 0; }
+.cart-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 12px 0 16px; }
+.cart-row {
+  display: grid;
+  grid-template-columns: 72px 1fr auto auto auto;
+  gap: 14px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.cart-thumb img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; display: block; }
+.cart-info h4 { font-size: 14px; margin-bottom: 6px; }
+.cart-info h4 a { color: var(--text); text-decoration: none; }
+.cart-info h4 a:hover { color: var(--dark-green); }
+.cart-unit { color: var(--text-soft); font-size: 13px; }
+.cart-unit small, .cart-line-total small { color: var(--text-soft); font-size: 11px; }
+.cart-line-total { font-weight: 700; color: var(--dark-green); white-space: nowrap; }
+.cart-remove { color: var(--red); display: inline-flex; padding: 6px; border-radius: 8px; }
+.cart-remove:hover { background: #fdecea; }
+.cart-actions-row { display: flex; gap: 10px; flex-wrap: wrap; }
+/* موبایل: چیدمان ردیف سبد / mobile: cart row regroup */
+@media (max-width: 640px) {
+  .cart-actions-row .btn { flex: 1 1 auto; }
+  .cart-row {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    row-gap: 8px;
+    padding: 10px;
+  }
+  .cart-thumb { grid-row: 1 / span 2; }
+  .cart-thumb img { width: 64px; height: 64px; }
+  .cart-remove { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; }
+  .cart-row .qty-input { grid-column: 2; grid-row: 2; justify-self: start; }
+  .cart-row .qty-input input { width: 34px; }
+  .cart-row .qty-input button { width: 28px; height: 36px; }
+  .cart-line-total { grid-column: 3; grid-row: 2; justify-self: end; align-self: center; font-size: 13px; }
+}
+
+.cart-summary { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 12px 0 16px; }
+.cart-summary li { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text); }
+.cart-summary b { color: var(--text); }
+.cart-summary b small { color: var(--text-soft); font-size: 11px; }
+.cart-summary .cart-total { border-top: 1px dashed var(--line); padding-top: 10px; font-size: 15px; }
+.cart-summary .cart-total b { color: var(--dark-green); font-weight: 800; }
+.cart-note { color: var(--text-soft); font-size: 12.5px; line-height: 1.8; margin-top: 10px; }
+.cart-empty-state p { color: var(--text-soft); margin: 10px 0 16px; }
+.btn-disabled { opacity: 0.55; pointer-events: none; }
+
+.cart-items-mini { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 10px 0 14px; font-size: 13.5px; }
+.cart-items-mini li { display: flex; justify-content: space-between; gap: 10px; align-items: center; color: var(--text); flex-wrap: wrap; }
+.cart-items-mini b { color: var(--dark-green); white-space: nowrap; }
+.order-status { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--green-soft); color: var(--dark-green); }
+.order-status.st-canceled { background: #fdecea; color: #a4372a; }
+.order-status.st-delivered { background: #eef6ff; color: #2d6a94; }
+
+/* چیدمان تسویه حساب / checkout layout */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+  padding: 10px 0 40px;
+}
+@media (max-width: 960px) {
+  .cart-layout, .checkout-layout { grid-template-columns: 1fr; }
+}
+
+/* صفحه مقاله / single post */
+.post-single { margin-bottom: 24px; }
+.post-title { font-size: 24px; line-height: 1.8; color: var(--text); margin-bottom: 10px; }
+.post-body { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+.post-body p { line-height: 2.1; color: var(--text); font-size: 15px; text-align: justify; }
+.post-comments { margin-bottom: 40px; }
+.comment-form { margin-top: 16px; }
+
+/* چیدمان تک‌مقاله: دو ستون (مقاله پهن + سایدبار ۳۰۰px) — رفع فشرده شدن مقاله در ستون ۲۸۰px
+   Single post layout: 2 columns (wide article + 300px sidebar); fixes article squeezed into the 280px column */
+.blog-layout--post { grid-template-columns: minmax(0, 1fr) 300px; }
+@media (max-width: 1100px) {
+  .blog-layout--post { grid-template-columns: 1fr; }
+}
+
+/* هدر دمو تم ادمین (اگر لازم شد) */
+.added-flash { animation: ps-flash 0.5s ease; }
+@keyframes ps-flash { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* کد تخفیف در صفحه پرداخت / discount coupon box at checkout */
+.coupon-box {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--green-soft);
+  padding: 12px 14px;
+  margin: 4px 0 6px;
+}
+.coupon-form { display: flex; gap: 8px; align-items: stretch; }
+/* فیلد کد تخفیف همیشه کل فضای خالی را می‌گیرد / the code field always takes the remaining width */
+.coupon-input {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 14px !important;
+  font: inherit;
+  font-size: 14px !important;
+  letter-spacing: .3px;
+  line-height: 1.6;
+  background: var(--card);
+  color: var(--text);
+}
+.coupon-input:focus { outline: none; border-color: var(--dark-green); }
+.coupon-input::placeholder { color: var(--text-soft); font-size: 13px; }
+/* دکمه «اعمال» داخل فرم کد تخفیف تمام‌عرض نمی‌شود (رفع فشرده شدن فیلد) */
+.coupon-form .btn {
+  flex: none !important;
+  width: auto !important;
+  min-width: 96px;
+  white-space: nowrap;
+  padding: 8px 18px;
+}
+.coupon-note { font-size: 12.5px; color: var(--text-soft); margin-top: 8px; line-height: 1.8; }
+.coupon-note.err { color: #a4372a; }
+.coupon-note.ok { color: var(--dark-green); }
+.coupon-note.ok b { color: var(--dark-green); }
+.coupon-remove { padding: 6px 12px; font-size: 12.5px; }
+.cart-summary .coupon-line { color: #a4372a; }
+/* موبایل: فرم کد تخفیف دوخطی می‌شود / mobile: coupon form wraps to two rows */
+@media (max-width: 380px) {
+  .coupon-form { flex-wrap: wrap; }
+  .coupon-form .btn { flex: 1 1 100% !important; }
+}
+

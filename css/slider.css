@@ -1,0 +1,133 @@
+/* =====================================================================
+   Homepage Product Sliders — اسلایدر محصولات صفحه اصلی
+   Same theme as style.css (colors / radius / shadows from CSS variables).
+   Works for both Persian (RTL) and English (LTR) without any change.
+   Loaded only by index.php / index-en.php.
+   ===================================================================== */
+
+.pslider { position: relative; }
+
+/* ------ مسیر اسلایدر / scroll track ------ */
+.pslider-track {
+  /* --ps-n: تعداد کارت کامل در هر نما | --ps-peek: برش کوچک کارت بعدی */
+  --ps-n: 4;
+  --ps-peek: 34px;
+  --ps-gap: 16px;
+  display: flex;
+  gap: var(--ps-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  /* فضای داخلی برای سایه و بالاآمدن کارت هنگام hover بدون بریدگی */
+  padding: 10px 4px 16px;
+  margin: -10px -4px -16px;
+  border-radius: var(--radius);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  outline: none;
+}
+.pslider-track::-webkit-scrollbar { display: none; }
+.pslider-track:focus-visible { box-shadow: 0 0 0 2px var(--lime); }
+
+.pslider-track > * {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: calc((100% - (var(--ps-n) - 1) * var(--ps-gap) - var(--ps-peek)) / var(--ps-n));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* بخش‌هایی که قبلاً پنج‌ستونه بودند و بخش شگفت‌انگیز (سه‌ستونه) */
+.pslider--pv3 .pslider-track { --ps-n: 3; }
+
+/* ------ دکمه‌های قبلی/بعدی (هم‌استایل با دکمه‌های سایت) ------ */
+.pslider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--dark-green);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.pslider-arrow:hover { background: var(--dark-green); color: #fff; }
+.pslider-arrow:active { transform: translateY(-50%) scale(0.93); }
+.pslider-arrow .ic {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* «قبلی» در لبه شروع، «بعدی» در لبه پایان — در RTL خودکار جابه‌جا می‌شود */
+.pslider-prev { inset-inline-start: 8px; }
+.pslider-next { inset-inline-end: 8px; }
+/* جهت فلش‌ها در نسخه انگلیسی برعکس می‌شود */
+html[dir="ltr"] .pslider-prev .ic,
+html[dir="ltr"] .pslider-next .ic { transform: scaleX(-1); }
+
+/* ------ نقاط پایین اسلایدر ------ */
+.pslider-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  min-height: 8px;
+}
+.pslider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: #cfdcb9;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.pslider-dot:hover { background: var(--lime); }
+.pslider-dot.on { width: 22px; background: var(--lime-dark); }
+
+/* وقتی تعداد کارت‌ها برای اسکرول کافی نیست، کنترل‌ها مخفی می‌شوند */
+.pslider--static .pslider-arrow,
+.pslider--static .pslider-dots { display: none; }
+
+/* ------ نقطه‌شکست‌ها — مطابق media queries های style.css ------ */
+@media (max-width: 1100px) {
+  .pslider--pv5 .pslider-track { --ps-n: 3; }
+}
+
+@media (max-width: 900px) {
+  .pslider--pv5 .pslider-track,
+  .pslider--pv3 .pslider-track { --ps-n: 2; }
+}
+
+@media (max-width: 600px) {
+  .pslider--pv5 .pslider-track,
+  .pslider--pv3 .pslider-track { --ps-peek: 0px; }
+  .pslider-arrow { width: 36px; height: 36px; }
+  .pslider-arrow .ic { width: 17px; height: 17px; }
+}
+
+@media (max-width: 480px) {
+  .pslider--pv5 .pslider-track,
+  .pslider--pv3 .pslider-track { --ps-n: 1; --ps-peek: 84px; }
+}
+
+@media (max-width: 430px) {
+  .pslider-track { --ps-gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pslider-track { scroll-behavior: auto; }
+}
